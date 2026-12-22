@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "378984972958",
+    "project_id": "banksampah-rt26-winongo",
+    "storage_bucket": "banksampah-rt26-winongo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:378984972958:android:aca5341356e1694f85f18f",
+        "android_client_info": {
+          "package_name": "com.example.uts"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCOGmfjAl6S1MIjX6jWZQ-g6G3uZoH9FyU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

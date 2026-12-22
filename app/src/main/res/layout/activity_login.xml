@@ -36,35 +36,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Masuk untuk memantau jadwal pengumpulan dan panduan pemilahan sampah bernilai ekonomis."
+            android:text="Silakan masuk menggunakan nama lengkap dan password sesuai peran Anda."
             android:textColor="#52525B"
             android:textSize="14sp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:text="Nama Lengkap / No. Rumah"
-            android:textColor="#18181B"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/etNama"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="6dp"
-            android:background="@android:drawable/edit_text"
-            android:hint="Contoh: Budi Santoso (No. 12)"
-            android:inputType="textPersonName"
-            android:paddingHorizontal="12dp"
-            android:textColor="#18181B"
-            android:textSize="14sp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="24dp"
             android:text="Peran Pengguna"
             android:textColor="#18181B"
             android:textSize="13sp"
@@ -95,11 +74,72 @@
                 android:textColor="#18181B" />
         </RadioGroup>
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Nama Lengkap (Bebas / Tanpa Verifikasi)"
+            android:textColor="#18181B"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etNama"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:background="@android:drawable/edit_text"
+            android:hint="Masukkan nama lengkap Anda"
+            android:inputType="textPersonName"
+            android:paddingHorizontal="12dp"
+            android:textColor="#18181B"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tvLabelPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Password (Masukkan Nomor Rumah)"
+            android:textColor="#18181B"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etPassword"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:background="@android:drawable/edit_text"
+            android:hint="Contoh: No. 12"
+            android:inputType="textPassword"
+            android:paddingHorizontal="12dp"
+            android:textColor="#18181B"
+            android:textSize="14sp" />
+
+        <CheckBox
+            android:id="@+id/cbShowPassword"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Tampilkan Password"
+            android:textColor="#3F3F46"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tvInfoPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="* Warga baru wajib menunggu verifikasi Nomor Rumah oleh Pengurus RT pada login pertama."
+            android:textColor="#71717A"
+            android:textSize="11sp" />
+
         <Button
             android:id="@+id/btnLogin"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="24dp"
             android:backgroundTint="#18181B"
             android:text="Masuk Aplikasi"
             android:textColor="#FFFFFF"

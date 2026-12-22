@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8F9FA"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="28dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="#FEF3C7"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="6dp"
+        android:text="MENUNGGU VERIFIKASI ADMIN RT 26"
+        android:textColor="#92400E"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvPendingTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:gravity="center"
+        android:text="Akun Warga Belum Diverifikasi"
+        android:textColor="#18181B"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvPendingDetail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:lineSpacingExtra="4dp"
+        android:text="Password Nomor Rumah Anda (••••••••) sedang menunggu verifikasi dari Pengurus RT 26 / Admin."
+        android:textColor="#52525B"
+        android:textSize="14sp" />
+
+    <CheckBox
+        android:id="@+id/cbShowPendingPassword"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Tampilkan Password"
+        android:textColor="#3F3F46"
+        android:textSize="13sp" />
+
+    <Button
+        android:id="@+id/btnCekStatus"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="24dp"
+        android:backgroundTint="#18181B"
+        android:text="Cek Status Verifikasi Sekarang"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btnKembaliLogin"
+        style="?android:attr/borderlessButtonStyle"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:text="Kembali ke Halaman Login"
+        android:textColor="#52525B" />
+
+</LinearLayout>
