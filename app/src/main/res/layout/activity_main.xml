@@ -10,6 +10,7 @@
         android:orientation="vertical"
         android:padding="20dp">
 
+        <!-- Header User -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -50,54 +51,52 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
+        <!-- Bagian READ: Daftar Seluruh Jadwal Pengumpulan -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:background="#18181B"
+            android:layout_marginTop="18dp"
+            android:background="#FFFFFF"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="18dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="JADWAL PENGUMPULAN BERIKUTNYA"
-                android:textColor="#A1A1AA"
-                android:textSize="11sp"
+                android:text="DAFTAR JADWAL PENGUMPULAN SAMPAH"
+                android:textColor="#18181B"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/tvJadwalTanggal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="Minggu, 22 November 2026"
-                android:textColor="#FFFFFF"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvJadwalJamLokasi"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Pukul 08.00 WIB • Gudang Sementara Rumah Pak RT 26"
-                android:textColor="#E4E4E7"
-                android:textSize="13sp" />
+                android:text="Lokasi: Gudang Sementara Rumah Pak RT 26 RW 08 Winongo"
+                android:textColor="#52525B"
+                android:textSize="12sp" />
 
-            <TextView
-                android:id="@+id/tvStatusAlur"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:id="@+id/containerJadwalList"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:background="#27272A"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="4dp"
-                android:text="Status: Menunggu Pengumpulan di Gudang RT"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp" />
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/tvEmptyJadwal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="#F4F4F5"
+                android:padding="12dp"
+                android:text="Belum ada jadwal pengumpulan yang terdaftar."
+                android:textColor="#71717A"
+                android:textSize="12sp"
+                android:visibility="gone" />
         </LinearLayout>
 
+        <!-- PANEL KHUSUS PENGURUS RT / ADMIN -->
         <LinearLayout
             android:id="@+id/layoutAdminPanel"
             android:layout_width="match_parent"
@@ -108,10 +107,11 @@
             android:padding="18dp"
             android:visibility="gone">
 
+            <!-- BAGIAN VERIFIKASI WARGA RT 26 -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="PANEL PENGURUS RT / ADMIN"
+                android:text="VERIFIKASI AKUN WARGA RT 26"
                 android:textColor="#18181B"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -120,48 +120,129 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Tetapkan jadwal pengumpulan baru &amp; kirim notifikasi pengingat H-1 ke smartphone warga."
+                android:text="Setujui Nomor Rumah warga agar dapat langsung login tanpa menunggu verifikasi lagi:"
+                android:textColor="#52525B"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:id="@+id/containerPendingWarga"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/tvNoPending"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F4F4F5"
+                android:padding="10dp"
+                android:text="Tidak ada antrean verifikasi warga baru."
+                android:textColor="#71717A"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvDaftarTerverifikasi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Total Akun Terverifikasi: 0 rumah"
+                android:textColor="#16A34A"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="16dp"
+                android:background="#E4E4E7" />
+
+            <!-- FORM CREATE & UPDATE JADWAL BERBASIS KALENDER -->
+            <TextView
+                android:id="@+id/tvFormJadwalTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TAMBAH JADWAL PENGUMPULAN BARU"
+                android:textColor="#18181B"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Klik kolom di bawah untuk memilih tanggal dari kalender dan jam pengumpulan:"
                 android:textColor="#52525B"
                 android:textSize="12sp" />
 
             <EditText
                 android:id="@+id/etInputTanggal"
                 android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginTop="12dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
                 android:background="@android:drawable/edit_text"
-                android:hint="Hari &amp; Tanggal (Misal: Minggu, 29 Nov 2026)"
+                android:clickable="true"
+                android:cursorVisible="false"
+                android:drawableEnd="@android:drawable/ic_menu_my_calendar"
+                android:focusable="false"
+                android:hint="📅 Klik untuk pilih tanggal dari kalender"
+                android:paddingHorizontal="12dp"
+                android:textColor="#18181B"
                 android:textSize="13sp" />
 
             <EditText
                 android:id="@+id/etInputJam"
                 android:layout_width="match_parent"
-                android:layout_height="46dp"
+                android:layout_height="48dp"
                 android:layout_marginTop="8dp"
                 android:background="@android:drawable/edit_text"
-                android:hint="Jam Pengumpulan (Misal: 08.00 - 10.00 WIB)"
+                android:clickable="true"
+                android:cursorVisible="false"
+                android:drawableEnd="@android:drawable/ic_menu_recent_history"
+                android:focusable="false"
+                android:hint="⏰ Klik untuk pilih jam pengumpulan"
+                android:paddingHorizontal="12dp"
+                android:textColor="#18181B"
                 android:textSize="13sp" />
 
-            <Button
-                android:id="@+id/btnSimpanJadwal"
+            <Spinner
+                android:id="@+id/spStatusJadwal"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="12dp"
-                android:backgroundTint="#18181B"
-                android:text="Simpan Jadwal &amp; Kirim Notifikasi H-1"
-                android:textColor="#FFFFFF" />
-
-            <Button
-                android:id="@+id/btnUpdateStatusPengepul"
-                android:layout_width="match_parent"
-                android:layout_height="44dp"
+                android:layout_height="46dp"
                 android:layout_marginTop="8dp"
-                android:backgroundTint="#3F3F46"
-                android:text="Tandai: Sudah Dipilah &amp; Dijual ke Pengepul"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp" />
+                android:background="@android:drawable/btn_dropdown" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnSimpanJadwal"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#18181B"
+                    android:text="Tambah Jadwal &amp; Kirim Notif H-1"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnBatalEdit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:backgroundTint="#71717A"
+                    android:text="Batal"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+            </LinearLayout>
         </LinearLayout>
 
+        <!-- Tombol Simulasi Notifikasi Pengingat H-1 -->
         <Button
             android:id="@+id/btnTestNotifWarga"
             android:layout_width="match_parent"
@@ -171,6 +252,7 @@
             android:text="🔔 Simulasikan Notifikasi Pengingat H-1"
             android:textColor="#FFFFFF" />
 
+        <!-- Panduan Pemilahan Sampah Anorganik -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -244,6 +326,7 @@
                 android:textSize="12sp" />
         </LinearLayout>
 
+        <!-- Alur Penyetoran -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
